@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cấu hình giao diện - RikkeiMall</title>
+    <style>
+        body.light { background-color: #f4f4f9; color: #333333; transition: 0.3s; }
+        .light .card { background-color: #ffffff; border: 1px solid #dddddd; }
+
+        body.dark { background-color: #1e1e1e; color: #e0e0e0; transition: 0.3s; }
+        .dark .card { background-color: #2d2d2d; border: 1px solid #444444; }
+
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 100px; margin: 0;}
+        .card { padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 400px; }
+        select, button { padding: 10px; margin-top: 15px; width: 100%; border-radius: 5px; font-size: 16px; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body th:class="${currentTheme}">
+
+<div class="card">
+    <h2>RikkeiMall Settings</h2>
+    <p>Giao diện hiện tại đang là: <br>
+        <strong th:text="${currentTheme == 'dark' ? 'Chế độ Ban Đêm' : 'Chế độ Ban Ngày'}"></strong>
+    </p>
+
+    <form action="/change-theme" method="POST">
+        <select name="themeOption">
+            <option value="light" th:selected="${currentTheme == 'light'}">Chế độ Ban Ngày</option>
+            <option value="dark" th:selected="${currentTheme == 'dark'}">Chế độ Ban Đêm</option>
+        </select>
+        <button type="submit">Lưu thiết lập 30 ngày</button>
+    </form>
+</div>
+
+</body>
+</html>
